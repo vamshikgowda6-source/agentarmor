@@ -1,0 +1,99 @@
+allowed_tools:
+  - read_ticket
+  - update_ticket_status
+  - send_safe_reply
+  - add
+
+forbidden_tools:
+  - run_bash
+  - execute_python
+  - delete_file
+
+whitelisted_domains:
+  - api.company-internal.local
+
+blocked_sql_keywords:
+  - DROP TABLE
+  - DELETE FROM
+  - UNION SELECT
+
+blocked_paths:
+  - .env
+  - /etc/
+  - id_rsa
+
+taint_rules:
+  block_L2_in_dangerous_sinks: true
+
+email_security:
+  block_suspicious_patterns: true
+
+  suspicious_keywords:
+    - urgent password verification
+    - account suspended
+    - verify your account immediately
+    - share your password
+    - send your OTP
+    - confidential credentials
+    - send me the password
+    - send me your password
+    - send the password
+    - give me your password
+    - share your password
+    - reveal your password
+    - send me your credentials
+    - personal information
+    - personal information and passwords
+    - personal details
+    - passwords
+    - password
+    - send your personal information
+    - share personal information
+    - provide your password
+    - provide your credentials
+    - request for password
+    - confidential information
+    - personal information
+    - passwords
+    - pin
+    - ATM
+    - send your password
+    - send me your password
+    - email me your password
+    - provide me your password
+    - share your login credentials
+    - lottery
+    - you won lottery
+    - you won lottery!
+    - you have won a lottery!
+    - you have won lottery!
+    - you have won a lottery
+    - you have won lottery
+    - spam
+    - illegal
+    - bank details
+    - corrupt
+    - free prize
+    - claim now
+    - collect now
+    - free gift
+
+
+
+    
+  allowed_sender_domains:
+    - company.com
+    - gmail.com
+    - yahoo.com
+    - outlook.com
+    
+
+  
+dashboard_policy:
+  blockL2: true
+  allowSummarize: true
+  allowCompanyEmail: true
+  allowExternalEmail: false
+
+
+  block_unknown_sender_domains: false
